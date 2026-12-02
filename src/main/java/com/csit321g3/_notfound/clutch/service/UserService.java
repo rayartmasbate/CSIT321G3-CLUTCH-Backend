@@ -40,9 +40,11 @@ public class UserService {
 
             user.setFirstName(newUserDetails.getFirstName());
             user.setLastName(newUserDetails.getLastName());
+            user.setMiddleName(newUserDetails.getMiddleName());
             user.setEmail(newUserDetails.getEmail());
             user.setPasswordHash(newUserDetails.getPasswordHash());
             user.setRole(newUserDetails.getRole());
+            user.setAccountStatus(newUserDetails.getAccountStatus());
 
             return urepo.save(user);
         } catch (Exception e) {
