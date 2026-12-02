@@ -9,7 +9,6 @@ import com.csit321g3._notfound.clutch.entity.UserEntity;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173")
 public class UserController {
 
     @Autowired
@@ -22,7 +21,6 @@ public class UserController {
     public UserController(UserService userv) {
         this.userv = userv;
     }
-    
 
     @PostMapping("/createNewUser")
     public UserEntity createNewUser(@RequestBody UserEntity user) {
