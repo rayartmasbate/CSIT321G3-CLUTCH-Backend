@@ -34,13 +34,13 @@ public class EnrollmentController {
 
     //Update
     @PutMapping("/updateEnrollment")
-    public EnrollmentEntity updateEnrollment(@RequestParam int enrollmentId, @RequestBody EnrollmentEntity enrollment) {
+    public EnrollmentEntity updateEnrollment(@RequestParam Long enrollmentId, @RequestBody EnrollmentEntity enrollment) {
         return eserv.putEnrollment(enrollmentId, enrollment);
     }
 
     //Delete
     @DeleteMapping("/deleteEnrollment/{enrollmentId}")
-    public String deleteEnrollment(@PathVariable int enrollmentId) {
+    public String deleteEnrollment(@PathVariable Long enrollmentId) {
         return eserv.deleteEnrollment(enrollmentId);
     }
     

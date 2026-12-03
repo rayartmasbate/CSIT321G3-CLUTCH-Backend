@@ -4,7 +4,7 @@ import org.springframework.stereotype.Repository;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
 
 @Repository 
-public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, Integer> {
+public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, Long> {
 
     
 }

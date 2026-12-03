@@ -1,4 +1,6 @@
 package com.csit321g3._notfound.clutch.entity;
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -8,22 +10,47 @@ public class EnrollmentEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     
     private Long enrollmentId;
-    private Long userId;
-    private Long courseId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "class_id", nullable = false)
+    private CourseEntity course;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "student_id", nullable = false)
+    private UserEntity student;
+
+    @Column(name = "enrolled_at", updatable = false)
+    private LocalDateTime enrolledAt;
+
+    @Column(nullable = false)
+    private String status; // e.g., "ENROLLED", "DROPPED"
+
     private Double currentGrade;
-    private Double targetGrade;
 
     // Default Constructor
     public EnrollmentEntity() {
     }
 
     // Parameterized Constructor
-    public EnrollmentEntity(Long enrollmentId, Long userId, Long courseId, Double currentGrade, Double targetGrade) {
-        this.enrollmentId = enrollmentId;
-        this.userId = userId;
-        this.courseId = courseId;
+    public EnrollmentEntity(
+            CourseEntity course,
+            UserEntity student,
+            String status,
+            Double currentGrade) {
+        this.course = course;
+        this.student = student;
+        this.status = status;
         this.currentGrade = currentGrade;
-        this.targetGrade = targetGrade;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.enrolledAt == null) {
+            this.enrolledAt = LocalDateTime.now();
+        }
+        if (this.status == null || this.status.isBlank()) {
+            this.status = "ENROLLED";
+        }
     }
 
     // Getters and Setters
@@ -35,20 +62,40 @@ public class EnrollmentEntity {
         this.enrollmentId = enrollmentId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public CourseEntity getCourse() {
+        return course;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setCourse(CourseEntity course) {
+        this.course = course;
+    }
+
+    public UserEntity getStudent() {
+        return student;
+    }
+
+    public void setStudent(UserEntity student) {
+        this.student = student;
+    }
+
+    public LocalDateTime getEnrolledAt() {
+        return enrolledAt;
+    }
+
+    public void setEnrolledAt(LocalDateTime enrolledAt) {
+        this.enrolledAt = enrolledAt;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public Long getCourseId() {
-        return courseId;
-    }
-
-    public void setCourseId(Long courseId) {
-        this.courseId = courseId;
+        return (course != null) ? course.getCourseId() : null;
     }
 
     public Double getCurrentGrade() {
@@ -57,14 +104,6 @@ public class EnrollmentEntity {
 
     public void setCurrentGrade(Double currentGrade) {
         this.currentGrade = currentGrade;
-    }
-
-    public Double getTargetGrade() {
-        return targetGrade;
-    }
-
-    public void setTargetGrade(Double targetGrade) {
-        this.targetGrade = targetGrade;
     }
 
 }

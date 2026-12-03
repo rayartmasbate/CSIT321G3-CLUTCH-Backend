@@ -30,15 +30,15 @@ public class EnrollmentService {
     }
 
     //Update
-    public EnrollmentEntity putEnrollment(int id, EnrollmentEntity newEnrollmentDetails) {
+    public EnrollmentEntity putEnrollment(Long id, EnrollmentEntity newEnrollmentDetails) {
         EnrollmentEntity enrollment = new EnrollmentEntity();
 
         try {
-            enrollment = erepo.findById(id).get(); 
-            enrollment.setUserId(newEnrollmentDetails.getUserId());
-            enrollment.setCourseId(newEnrollmentDetails.getCourseId());
+            enrollment = erepo.findById(id).get();
+            enrollment.setCourse(newEnrollmentDetails.getCourse());
+            enrollment.setStudent(newEnrollmentDetails.getStudent());
+            enrollment.setStatus(newEnrollmentDetails.getStatus());
             enrollment.setCurrentGrade(newEnrollmentDetails.getCurrentGrade());
-            enrollment.setTargetGrade(newEnrollmentDetails.getTargetGrade   ());
             return erepo.save(enrollment);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
@@ -47,7 +47,7 @@ public class EnrollmentService {
     }
 
     //Delete
-    public String deleteEnrollment(int id){
+    public String deleteEnrollment(Long id){
         String msg = "";
         if(erepo.existsById(id)) {
             erepo.deleteById(id);
