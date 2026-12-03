@@ -11,14 +11,16 @@ public class CourseEntity {
     private Long courseId;
     private String courseCode;
     private String courseName;
+    private String courseSection;
     private Long creditUnits;
     private String semester;
 
     public CourseEntity() {}
 
-    public CourseEntity(String courseCode, String courseName, Long creditUnits, String semester) {
+    public CourseEntity(String courseCode, String courseName, String courseSection, Long creditUnits, String semester) {
         this.courseCode = courseCode;
         this.courseName = courseName;
+        this.courseSection = courseSection;
         this.creditUnits = creditUnits;
         this.semester = semester;
     }
@@ -33,6 +35,10 @@ public class CourseEntity {
 
     public void setCourseName(String courseName) {
         this.courseName = courseName;
+    }
+
+    public void setCourseSection(String courseSection) {
+        this.courseSection = courseSection;
     }
 
     public void setCreditUnits(Long creditUnits) {
@@ -53,6 +59,10 @@ public class CourseEntity {
 
     public String getCourseName() {
         return courseName;
+    }
+
+    public String getCourseSection() {
+        return courseSection;
     }
 
     public Long getCreditUnits() {

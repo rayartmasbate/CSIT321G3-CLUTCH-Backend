@@ -35,6 +35,7 @@ public class CourseService {
             course = crepo.findById(id).get();
             course.setCourseCode(newCourseDetails.getCourseCode());
             course.setCourseName(newCourseDetails.getCourseName());
+            course.setCourseSection(newCourseDetails.getCourseSection());
             course.setCreditUnits(newCourseDetails.getCreditUnits());
             course.setSemester(newCourseDetails.getSemester());
             return crepo.save(course);
