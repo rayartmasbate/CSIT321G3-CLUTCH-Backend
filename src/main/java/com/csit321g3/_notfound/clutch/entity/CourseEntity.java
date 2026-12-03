@@ -1,5 +1,7 @@
 package com.csit321g3._notfound.clutch.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity 
@@ -9,20 +11,43 @@ public class CourseEntity {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
 
     private Long courseId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "teacher_id")
+    private UserEntity teacher;
     private String courseCode;
     private String courseName;
     private String courseSection;
     private Long creditUnits;
     private String semester;
+    private double gpa;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
     public CourseEntity() {}
 
-    public CourseEntity(String courseCode, String courseName, String courseSection, Long creditUnits, String semester) {
+    public CourseEntity(String courseCode, String courseName, String courseSection, Long creditUnits, String semester, double gpa) {
         this.courseCode = courseCode;
         this.courseName = courseName;
         this.courseSection = courseSection;
         this.creditUnits = creditUnits;
         this.semester = semester;
+        this.gpa = gpa;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 
     public void setCourseId(Long courseId) {
@@ -49,6 +74,18 @@ public class CourseEntity {
         this.semester = semester;
     }
 
+    public void setGpa(double gpa) {
+        this.gpa = gpa;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
     public Long getCourseId() {
         return courseId;
     }
@@ -71,5 +108,17 @@ public class CourseEntity {
 
     public String getSemester() {
         return semester;
+    }
+
+    public double getGpa() {
+        return gpa;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 }
