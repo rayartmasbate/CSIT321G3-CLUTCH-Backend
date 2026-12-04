@@ -25,8 +25,6 @@ public class EnrollmentEntity {
     @Column(nullable = false)
     private String status; // e.g., "ENROLLED", "DROPPED"
 
-    private Double currentGrade;
-
     // Default Constructor
     public EnrollmentEntity() {
     }
@@ -35,12 +33,11 @@ public class EnrollmentEntity {
     public EnrollmentEntity(
             CourseEntity course,
             UserEntity student,
-            String status,
-            Double currentGrade) {
+            String status
+        ) {
         this.course = course;
         this.student = student;
         this.status = status;
-        this.currentGrade = currentGrade;
     }
 
     @PrePersist
@@ -97,13 +94,4 @@ public class EnrollmentEntity {
     public Long getCourseId() {
         return (course != null) ? course.getCourseId() : null;
     }
-
-    public Double getCurrentGrade() {
-        return currentGrade;
-    }
-
-    public void setCurrentGrade(Double currentGrade) {
-        this.currentGrade = currentGrade;
-    }
-
 }
