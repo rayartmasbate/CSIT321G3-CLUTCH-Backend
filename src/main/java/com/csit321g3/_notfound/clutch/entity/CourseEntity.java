@@ -28,6 +28,9 @@ public class CourseEntity {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    @Column(name = "enrollment_code")
+    private String enrollmentCode;
+
     public CourseEntity() {}
 
     public CourseEntity(String courseCode, String courseName, String courseSection, Long creditUnits, String semester, double gpa) {
@@ -52,6 +55,10 @@ public class CourseEntity {
 
     public void setCourseId(Long courseId) {
         this.courseId = courseId;
+    }
+
+    public void setTeacher(UserEntity teacher) {
+        this.teacher = teacher;
     }
 
     public void setCourseCode(String courseCode) {
@@ -86,8 +93,16 @@ public class CourseEntity {
         this.updatedAt = updatedAt;
     }
 
+    public void setEnrollmentCode(String enrollmentCode) {
+        this.enrollmentCode = enrollmentCode;
+    }
+
     public Long getCourseId() {
         return courseId;
+    }
+
+    public UserEntity getTeacher() {
+        return teacher;
     }
 
     public String getCourseCode() {
@@ -120,5 +135,9 @@ public class CourseEntity {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public String getEnrollmentCode() {
+        return enrollmentCode;
     }
 }
