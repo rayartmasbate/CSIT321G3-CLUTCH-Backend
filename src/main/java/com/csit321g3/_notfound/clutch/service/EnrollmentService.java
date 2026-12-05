@@ -38,7 +38,6 @@ public class EnrollmentService {
             enrollment.setCourse(newEnrollmentDetails.getCourse());
             enrollment.setStudent(newEnrollmentDetails.getStudent());
             enrollment.setStatus(newEnrollmentDetails.getStatus());
-            enrollment.setCurrentGrade(newEnrollmentDetails.getCurrentGrade());
             return erepo.save(enrollment);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
