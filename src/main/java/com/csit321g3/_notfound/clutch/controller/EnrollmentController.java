@@ -1,15 +1,9 @@
 package com.csit321g3._notfound.clutch.controller;
-
-
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
 import com.csit321g3._notfound.clutch.service.EnrollmentService;
-
-
-
 
 @RestController 
 @RequestMapping ("/api/enrollments")
@@ -19,6 +13,13 @@ public class EnrollmentController {
     EnrollmentService eserv;
 
     public EnrollmentController() {}
+
+    public record EnrollRequest(Long courseId, Long studentId) {}
+
+    @PostMapping("/enrollStudent")
+    public EnrollmentEntity enrollStudent(@RequestBody EnrollRequest request) {
+        return eserv.addStudentToCourse(request.courseId(), request.studentId());
+    }
 
     //Create
     @PostMapping("/createNewEnrollment")

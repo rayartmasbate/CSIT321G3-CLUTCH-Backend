@@ -2,15 +2,27 @@ package com.csit321g3._notfound.clutch.service;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import com.csit321g3._notfound.clutch.entity.CourseEntity;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
+import com.csit321g3._notfound.clutch.entity.UserEntity;
 import com.csit321g3._notfound.clutch.repository.EnrollmentRepository;
+import com.csit321g3._notfound.clutch.repository.CourseRepository;
+import com.csit321g3._notfound.clutch.repository.UserRepository;
 
 @Service 
 public class EnrollmentService {
     @Autowired
     EnrollmentRepository erepo; 
+
+    @Autowired
+    CourseRepository crepo;
+
+    @Autowired 
+    UserRepository urepo;
 
     public EnrollmentService() {
     }
@@ -21,6 +33,18 @@ public class EnrollmentService {
 
     //Create
     public EnrollmentEntity createEnrollment(EnrollmentEntity enrollment) {
+        return erepo.save(enrollment);
+    }
+    
+    public EnrollmentEntity addStudentToCourse(Long courseId, Long studentId) {
+        CourseEntity course = crepo.findById(courseId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found"));
+        UserEntity student = urepo.findById(studentId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found"));
+
+        EnrollmentEntity enrollment = new EnrollmentEntity();
+        enrollment.setCourse(course);
+        enrollment.setStudent(student);
+        enrollment.setStatus("ACTIVE");
+
         return erepo.save(enrollment);
     }
 
