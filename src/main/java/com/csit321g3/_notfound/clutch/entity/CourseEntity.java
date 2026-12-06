@@ -4,23 +4,24 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
 
-@Entity 
+@Entity
 @Table(name = "courses")
 public class CourseEntity {
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long courseId;
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "teacher_id")
     private UserEntity teacher;
+
     private String courseCode;
     private String courseName;
     private String courseSection;
     private Long creditUnits;
     private String semester;
-    private double gpa;
+    private Double gpa;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -33,7 +34,13 @@ public class CourseEntity {
 
     public CourseEntity() {}
 
-    public CourseEntity(String courseCode, String courseName, String courseSection, Long creditUnits, String semester, double gpa) {
+    public CourseEntity(
+            String courseCode,
+            String courseName,
+            String courseSection,
+            Long creditUnits,
+            String semester,
+            Double gpa) {
         this.courseCode = courseCode;
         this.courseName = courseName;
         this.courseSection = courseSection;
@@ -81,7 +88,7 @@ public class CourseEntity {
         this.semester = semester;
     }
 
-    public void setGpa(double gpa) {
+    public void setGpa(Double gpa) {
         this.gpa = gpa;
     }
 
@@ -125,7 +132,7 @@ public class CourseEntity {
         return semester;
     }
 
-    public double getGpa() {
+    public Double getGpa() {
         return gpa;
     }
 

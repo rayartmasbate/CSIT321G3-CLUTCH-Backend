@@ -1,40 +1,62 @@
 package com.csit321g3._notfound.clutch.controller;
+
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
 import com.csit321g3._notfound.clutch.entity.GradeRecordEntity;
+import com.csit321g3._notfound.clutch.entity.UserEntity;
+import com.csit321g3._notfound.clutch.repository.EnrollmentRepository;
 import com.csit321g3._notfound.clutch.service.GradeRecordService;
 
 @RestController
 @RequestMapping("/api/grades")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = { "http://localhost:5173", "http://localhost:3000" })
 public class GradeRecordController {
 
     @Autowired
     private GradeRecordService gserv;
 
+    @Autowired
+    private EnrollmentRepository erepo;
+
     public GradeRecordController() {
     }
 
-    // Create
+    @GetMapping("/class/{classId}/students")
+    public List<UserEntity> getEnrolledStudentsByClass(@PathVariable Long classId) {
+        return erepo.findByCourse_CourseId(classId).stream()
+                .map(EnrollmentEntity::getStudent) // or getUser() depending on your EnrollmentEntity getter
+                .filter(u -> u != null)
+                .toList();
+    }
+
     @PostMapping("/createNewGradeRecord")
     public GradeRecordEntity createNewGradeRecord(@RequestBody GradeRecordEntity record) {
         return gserv.createGradeRecord(record);
     }
 
-    // Read all
+    @PutMapping("/saveScore")
+    public GradeRecordEntity saveScore(@RequestBody GradeRecordEntity record) {
+        return gserv.saveOrUpdateStudentScore(record);
+    }
+
     @GetMapping("/getAllGradeRecords")
     public List<GradeRecordEntity> getAllGradeRecords() {
         return gserv.getAllGradeRecords();
     }
 
-    // Read by ID
+    @GetMapping("/byActivity/{activityId}")
+    public List<GradeRecordEntity> getGradeRecordsByActivity(@PathVariable Long activityId) {
+        return gserv.getGradeRecordsByActivityId(activityId);
+    }
+
     @GetMapping("/getGradeRecord/{gradeRecordId}")
     public GradeRecordEntity getGradeRecordById(@PathVariable Long gradeRecordId) {
         return gserv.getGradeRecordById(gradeRecordId);
     }
 
-    // Update
     @PutMapping("/updateGradeRecord")
     public GradeRecordEntity updateGradeRecord(
             @RequestParam Long gradeRecordId,
@@ -42,7 +64,6 @@ public class GradeRecordController {
         return gserv.updateGradeRecord(gradeRecordId, record);
     }
 
-    // Delete
     @DeleteMapping("/deleteGradeRecord/{gradeRecordId}")
     public String deleteGradeRecord(@PathVariable Long gradeRecordId) {
         return gserv.deleteGradeRecord(gradeRecordId);

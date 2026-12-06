@@ -11,7 +11,8 @@ public class ActivityEntity {
         PROJECT,
         EXAM,
         ASSIGNMENT,
-        LAB
+        LAB,
+        ACTIVITY
     }
 
     @Id
@@ -19,10 +20,12 @@ public class ActivityEntity {
     @Column(name = "activity_id")
     private Long activityId;
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "class_id", nullable = false)
     private CourseEntity course;
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by", nullable = false)
     private UserEntity createdBy;
