@@ -12,11 +12,13 @@ public class GradeRecordEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "grade_record_id")
     private Long gradeRecordId;
-
+    
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "activity_id", nullable = false)
     private ActivityEntity activity;
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id", nullable = false)
     private UserEntity student;
@@ -27,6 +29,7 @@ public class GradeRecordEntity {
     @Column(name = "feedback", columnDefinition = "TEXT")
     private String feedback;
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "graded_by")
     private UserEntity gradedBy;
