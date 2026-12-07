@@ -4,10 +4,12 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.csit321g3._notfound.clutch.dto.StudentGpaSummaryDto;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
 import com.csit321g3._notfound.clutch.entity.GradeRecordEntity;
 import com.csit321g3._notfound.clutch.entity.UserEntity;
 import com.csit321g3._notfound.clutch.repository.EnrollmentRepository;
+import com.csit321g3._notfound.clutch.service.GradeCalculationService;
 import com.csit321g3._notfound.clutch.service.GradeRecordService;
 
 @RestController
@@ -21,6 +23,9 @@ public class GradeRecordController {
     @Autowired
     private EnrollmentRepository erepo;
 
+    @Autowired
+    private GradeCalculationService gradeCalculationService;
+
     public GradeRecordController() {
     }
 
@@ -30,6 +35,13 @@ public class GradeRecordController {
                 .map(EnrollmentEntity::getStudent) // or getUser() depending on your EnrollmentEntity getter
                 .filter(u -> u != null)
                 .toList();
+    }
+
+    @GetMapping("/student/{studentId}/gpa")
+    public StudentGpaSummaryDto getStudentGpa(
+            @PathVariable Long studentId,
+            @RequestParam(required = false) String semester) {
+        return gradeCalculationService.calculateStudentGpa(studentId, semester);
     }
 
     @PostMapping("/createNewGradeRecord")
