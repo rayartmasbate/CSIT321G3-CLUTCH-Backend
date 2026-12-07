@@ -38,7 +38,6 @@ public class CourseService {
             course.setCourseSection(newCourseDetails.getCourseSection());
             course.setCreditUnits(newCourseDetails.getCreditUnits());
             course.setSemester(newCourseDetails.getSemester());
-            course.setGpa(newCourseDetails.getGpa());
             return crepo.save(course);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
