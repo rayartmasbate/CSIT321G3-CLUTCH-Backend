@@ -42,6 +42,27 @@ public class UserController {
         return userv.getUserById(id);
     }
 
+    @GetMapping("/getUsersForPermission")
+    public List<UserEntity> getUsersForPermission(
+            @RequestParam(required = false) Long excludeUserId) {
+        return userv.getAllUsersExcludingAdmin(excludeUserId);
+    }
+
+    @PutMapping("/updateUserStatus/{id}")
+    public ResponseEntity<?> updateUserStatus(
+            @PathVariable Long id,
+            @RequestBody UserEntity newUserDetails) {
+        try {
+            if (newUserDetails.getAccountStatus() == null) {
+                return ResponseEntity.badRequest().body("accountStatus is required");
+            }
+            UserEntity updated = userv.updateUserStatus(id, newUserDetails.getAccountStatus());
+            return ResponseEntity.ok(updated);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
     @PutMapping("/updateUser")
     public UserEntity updateUser(@RequestParam Long id, @RequestBody UserEntity newUserDetails) {
         return userv.putUser(id, newUserDetails);

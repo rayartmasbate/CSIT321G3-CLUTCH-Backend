@@ -64,6 +64,21 @@ import com.csit321g3._notfound.clutch.entity.UserEntity;
             }
         }
 
+        public List<UserEntity> getAllUsersExcludingAdmin(Long excludeUserId) {
+            return urepo.findAll()
+                .stream()
+                .filter(user -> excludeUserId == null || !user.getUserId().equals(excludeUserId))
+                .toList();
+        }
+
+        public UserEntity updateUserStatus(Long id, UserEntity.AccountStatus newStatus) {
+            UserEntity user = urepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User not found with ID: " + id));
+
+            user.setAccountStatus(newStatus);
+            return urepo.save(user);
+        }
+
         public LoginResponse authenticateUser(String email, String rawPassword) {
             String normalizedEmail = email.trim().toLowerCase();
             UserEntity user = urepo.findByEmail(normalizedEmail)
