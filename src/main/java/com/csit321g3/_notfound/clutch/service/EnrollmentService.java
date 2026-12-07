@@ -53,6 +53,10 @@ public class EnrollmentService {
         return erepo.findAll();
     }
 
+    public List<EnrollmentEntity> getEnrollmentsByCourseId(Long courseId) {
+        return erepo.findByCourse_CourseId(courseId);
+    }
+
     //Update
     public EnrollmentEntity putEnrollment(Long id, EnrollmentEntity newEnrollmentDetails) {
         EnrollmentEntity enrollment = new EnrollmentEntity();
