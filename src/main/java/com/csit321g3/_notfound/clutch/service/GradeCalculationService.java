@@ -22,7 +22,7 @@ import com.csit321g3._notfound.clutch.repository.GradeRecordRepository;
 @Service
 public class GradeCalculationService {
 
-    private static final double RISK_THRESHOLD_PERCENTAGE = 75.0;
+    private static final double RISK_GPA_THRESHOLD = 2.9;
 
     private final GradeRecordRepository gradeRecordRepository;
     private final EnrollmentRepository enrollmentRepository;
@@ -93,10 +93,12 @@ public class GradeCalculationService {
                     examPct
             );
 
-            double gradePoint = percentageToGradePoint(currentCoursePct);
+           double gradePoint = percentageToGradePoint(currentCoursePct);
             long units = course.getCreditUnits() != null ? course.getCreditUnits() : 0L;
             boolean hasGradedWork = !courseRecords.isEmpty();
-            boolean atRisk = hasGradedWork && currentCoursePct < RISK_THRESHOLD_PERCENTAGE;
+
+            // In a 1.0 - 5.0 GPA scale, 2.9 or lower is below the 2.9 threshold
+            boolean atRisk = hasGradedWork && gradePoint <= RISK_GPA_THRESHOLD;
 
             if (units > 0 && hasGradedWork) {
                 overallWeightedPoints += gradePoint * units;
