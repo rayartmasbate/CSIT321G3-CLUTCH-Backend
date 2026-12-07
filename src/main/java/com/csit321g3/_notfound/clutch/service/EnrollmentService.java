@@ -37,6 +37,24 @@ public class EnrollmentService {
         return erepo.findDistinctSemestersByStudentId(studentId);
     }
 
+    @Transactional(readOnly = true)
+    public Long getCreditUnitsByStudentIdAndSemester(Long studentId, String semester) {
+        if (studentId == null || semester == null || semester.isBlank()) {
+            return 0L;
+        }
+        Long total = erepo.sumCreditUnitsByStudentIdAndSemester(studentId, semester);
+        return total != null ? total : 0L;
+    }
+
+    @Transactional(readOnly = true)
+    public Long getCourseCountByStudentIdAndSemester(Long studentId, String semester) {
+        if (studentId == null || semester == null || semester.isBlank()) {
+            return 0L;
+        }
+        Long count = erepo.countByStudentIdAndSemester(studentId, semester);
+        return count != null ? count : 0L;
+    }
+
     //Create
     public EnrollmentEntity createEnrollment(EnrollmentEntity enrollment) {
         return erepo.save(enrollment);

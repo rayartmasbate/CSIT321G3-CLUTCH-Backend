@@ -21,6 +21,22 @@ public class EnrollmentController {
         return eserv.addStudentToCourse(request.courseId(), request.studentId());
     }
 
+    @GetMapping("/student/{studentId}/credit-units")
+    public Long getStudentSemesterCreditUnits(
+        @PathVariable Long studentId,
+        @RequestParam String semester
+    ) {
+        return eserv.getCreditUnitsByStudentIdAndSemester(studentId, semester);
+    }
+
+    @GetMapping("/student/{studentId}/course-count")
+    public Long getStudentSemesterCourseCount(
+        @PathVariable Long studentId,
+        @RequestParam String semester
+    ) {
+        return eserv.getCourseCountByStudentIdAndSemester(studentId, semester);
+    }
+
     //Create
     @PostMapping("/createNewEnrollment")
     public EnrollmentEntity createNewEnrollment(@RequestBody EnrollmentEntity enrollment) {
