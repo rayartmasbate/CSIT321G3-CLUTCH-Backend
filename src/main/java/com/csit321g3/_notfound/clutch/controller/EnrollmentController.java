@@ -33,6 +33,11 @@ public class EnrollmentController {
         return eserv.getAllEnrollments();
     }
 
+    @GetMapping("/student/{studentId}/semesters")
+    public List<String> getStudentSemesters(@PathVariable Long studentId) {
+        return eserv.getSemestersByStudentId(studentId);
+    }
+
     @GetMapping("/course/{courseId}")
     public List<EnrollmentEntity> getEnrollmentsByCourse(@PathVariable Long courseId) {
         return eserv.getEnrollmentsByCourseId(courseId);

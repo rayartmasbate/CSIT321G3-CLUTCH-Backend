@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.csit321g3._notfound.clutch.entity.CourseEntity;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
@@ -29,6 +30,11 @@ public class EnrollmentService {
 
     public EnrollmentService(EnrollmentRepository erepo) {
         this.erepo = erepo;
+    }
+
+    @Transactional(readOnly = true)
+    public List<String> getSemestersByStudentId(Long studentId) {
+        return erepo.findDistinctSemestersByStudentId(studentId);
     }
 
     //Create

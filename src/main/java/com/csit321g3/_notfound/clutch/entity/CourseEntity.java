@@ -21,7 +21,6 @@ public class CourseEntity {
     private String courseSection;
     private Long creditUnits;
     private String semester;
-    private Double gpa;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -39,14 +38,13 @@ public class CourseEntity {
             String courseName,
             String courseSection,
             Long creditUnits,
-            String semester,
-            Double gpa) {
+            String semester 
+        ) {
         this.courseCode = courseCode;
         this.courseName = courseName;
         this.courseSection = courseSection;
         this.creditUnits = creditUnits;
         this.semester = semester;
-        this.gpa = gpa;
     }
 
     @PrePersist
@@ -88,10 +86,6 @@ public class CourseEntity {
         this.semester = semester;
     }
 
-    public void setGpa(Double gpa) {
-        this.gpa = gpa;
-    }
-
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
@@ -130,10 +124,6 @@ public class CourseEntity {
 
     public String getSemester() {
         return semester;
-    }
-
-    public Double getGpa() {
-        return gpa;
     }
 
     public LocalDateTime getCreatedAt() {
