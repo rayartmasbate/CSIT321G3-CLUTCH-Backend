@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.csit321g3._notfound.clutch.dto.ActivityScoreDto;
 import com.csit321g3._notfound.clutch.dto.StudentGpaSummaryDto;
 import com.csit321g3._notfound.clutch.entity.EnrollmentEntity;
 import com.csit321g3._notfound.clutch.entity.GradeRecordEntity;
@@ -42,6 +43,13 @@ public class GradeRecordController {
             @PathVariable Long studentId,
             @RequestParam(required = false) String semester) {
         return gradeCalculationService.calculateStudentGpa(studentId, semester);
+    }
+
+    @GetMapping("/student/{studentId}/course/{courseId}/scores")
+    public List<ActivityScoreDto> getCourseActivityScores(
+            @PathVariable Long studentId,
+            @PathVariable Long courseId) {
+        return gradeCalculationService.getCourseActivityScores(studentId, courseId);
     }
 
     @PostMapping("/createNewGradeRecord")
