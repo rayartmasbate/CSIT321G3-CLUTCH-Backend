@@ -93,9 +93,9 @@ public class GradeCalculationService {
                     examPct
             );
 
-           double gradePoint = percentageToGradePoint(currentCoursePct);
-            long units = course.getCreditUnits() != null ? course.getCreditUnits() : 0L;
             boolean hasGradedWork = !courseRecords.isEmpty();
+            double gradePoint = hasGradedWork ? percentageToGradePoint(currentCoursePct) : 0.0;
+            long units = course.getCreditUnits() != null ? course.getCreditUnits() : 0L;
 
             // In a 1.0 - 5.0 GPA scale, 2.9 or lower is below the 2.9 threshold
             boolean atRisk = hasGradedWork && gradePoint <= RISK_GPA_THRESHOLD;
